@@ -1,5 +1,5 @@
 
-import { Globe, Menu, X } from "lucide-react";
+import { Globe, Menu, Truck, X } from "lucide-react";
 import { useState } from "react";
 import { NavLink, Link } from "react-router-dom";
 import { useLanguage } from "../../../context/LanguageContext";
@@ -24,7 +24,7 @@ function Header() {
             <div className="max-w-[1100px] mx-auto flex items-center justify-between px-5 py-4">
 
                 {/* Logo */}
-                <Link to="/" className="text-xl sm:text-2xl font-extrabold">
+                <Link to="/" className="text-2xl sm:text-3xl font-extrabold">
                     cukur<span className="text-[#FFB800]">Burger</span>
                 </Link>
 
@@ -47,7 +47,7 @@ function Header() {
                 </nav>
 
                 {/* Right Actions */}
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 md:gap-5">
 
                     {/* Language */}
                     <button
@@ -55,6 +55,16 @@ function Header() {
                         className="w-10 h-10 flex items-center justify-center text-[#FFB800] hover:bg-white/5 rounded-lg transition cursor-pointer">
                         <Globe size={21} />
                     </button>
+
+                    <Link
+                        to="/contact"
+                        className="flex gap-2 items-center px-4 py-2 bg-[#FFB800] rounded-xl text-black"
+                    >
+                        <Truck size={20} />
+                        <span className=" hidden md:flex">
+                            Buyurtma
+                        </span>
+                    </Link>
 
                     {/* Mobile Menu Button */}
                     <button

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import MenuCategories from "../../components/website/menu/MenuCategories";
 import ProductGrid from "../../components/website/menu/ProductGrid";
-import products from "../../data/products";
+ 
 import MenuHero from "../../components/website/menu/MenuHero";
 
 function Menu() {
@@ -14,6 +14,9 @@ function Menu() {
 
   const [categoryLoading, setCategoryLoading] = useState(false);
 
+  const [malumot, setMalumot] = useState([]);
+
+
   // debaunse
   useEffect(() => {
     setLoading(true);
@@ -25,11 +28,28 @@ function Menu() {
 
     return () => clearTimeout(timer);
   }, [searchValue]);
+
+  // malumotlerni olish 
+  const getProducts = async () => {
+    try {
+      const response = await fetch("http://localhost:5000/api/products");
+      const data = await response.json();
+
+      setMalumot(data);
+      console.log(data);
+    } catch (error) {
+      console.log("Xatolik:", error);
+    }
+  };
+
+  useEffect(() => {
+    getProducts();
+  }, []);
   
 
 
   // 
-  const filteredProducts = products.filter((product) => {
+  const filteredProducts = malumot.filter((product) => {
     const matchesCategory = product.category === activeCategory;
 
     const matchesSearch =

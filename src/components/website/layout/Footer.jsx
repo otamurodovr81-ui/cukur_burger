@@ -74,7 +74,7 @@ function Footer() {
               <a
                 href="#"
                 aria-label="Instagram"
-                className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-gray-400 hover:bg-[#FFB800] hover:text-black transition"
+                className="w-10 h-10 rounded-xl bg-[#FFB800] md:bg-white/5 flex items-center justify-center text-black md:text-gray-400 hover:bg-[#FFB800] hover:text-black transition"
               >
                 <FaInstagram size={19} />
               </a>
@@ -82,7 +82,7 @@ function Footer() {
               <a
                 href="#"
                 aria-label="Telegram"
-                className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-gray-400 hover:bg-[#FFB800] hover:text-black transition"
+                className="w-10 h-10 rounded-xl bg-[#FFB800] md:bg-white/5 flex items-center justify-center text-black md:text-gray-400 hover:bg-[#FFB800] hover:text-black transition"
               >
                 <Send size={19} />
               </a>
@@ -90,7 +90,7 @@ function Footer() {
               <a
                 href="#"
                 aria-label="Facebook"
-                className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-gray-400 hover:bg-[#FFB800] hover:text-black transition"
+                className="w-10 h-10 rounded-xl bg-[#FFB800] md:bg-white/5 flex items-center justify-center text-black md:text-gray-400 hover:bg-[#FFB800] hover:text-black transition"
               >
                 <FaFacebook size={19} />
               </a>

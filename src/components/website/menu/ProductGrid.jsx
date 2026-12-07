@@ -43,7 +43,7 @@ function ProductGrid({ products, loading }) {
 
             {products.map((product) => (
                 <ProductCard
-                    key={product.id}
+                    key={product._id}
                     product={product}
                 />
             ))}

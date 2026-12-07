@@ -1,0 +1,211 @@
+import { X } from "lucide-react";
+import { useState } from "react";
+
+function AddProductModal({ onClose , onProductAdded}) {
+
+    const [formData, setFormData] = useState({
+        name: "",
+        category: "",
+        price: "",
+        image: null,
+        description: "",
+    });
+
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+
+        setFormData((prev) => ({
+            ...prev,
+            [name]: value,
+        }));
+    };
+
+    // 
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        try {
+            const formDataToSend = new FormData();
+
+            formDataToSend.append("name", formData.name);
+            formDataToSend.append("category", formData.category);
+            formDataToSend.append("price", formData.price);
+            formDataToSend.append("description", formData.description);
+            formDataToSend.append("image", formData.image);
+
+            const response = await fetch("http://localhost:5000/api/products", {
+                method: "POST",
+                body: formDataToSend,
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Xatolik yuz berdi");
+            } 
+
+            console.log(data);
+            onClose(); // Faqat muvaffaqiyatli saqlangandan keyin yopiladi
+            await onProductAdded();
+            
+
+        } catch (error) {
+            console.log("Xatolik:", error);
+        }
+    };
+
+    return (
+        <div
+            onClick={onClose}
+            className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+
+            <form
+                onSubmit={handleSubmit}
+                onClick={(e) => e.stopPropagation()}
+                className="flex flex-col gap-6 w-full max-w-lg bg-[#181818] border border-white/10 rounded-2xl p-6"
+            >
+
+                <div className="flex items-center justify-between" >
+                    <h2 className="text-white text-xl font-semibold">
+                        Yangi mahsulot qo‘shish
+                    </h2>
+
+                    <button
+                        onClick={onClose}
+                        className="text-gray-400 hover:text-white transition cursor-pointer"
+                    >
+                        <X size={22} />
+                    </button>
+                </div>
+
+                {/* title */}
+                <div className="flex flex-col gap-2">
+
+                    <label className="text-sm text-gray-300">
+                        Mahsulot nomi
+                    </label>
+
+                    <input
+                        name="name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        type="text"
+                        placeholder="Masalan: Cheese Burger"
+                        className="w-full bg-[#202020] border border-white/10 rounded-xl px-4 py-3 text-white outline-none focus:border-[#FFB800] transition"
+                    />
+
+                </div>
+
+                {/* catigory va narx */}
+                <div className="flex items-center justify-between gap-4" >
+                    {/* caticoris */}
+                    <div className="flex flex-col gap-2 ">
+
+                        <label className="text-sm text-gray-300">
+                            M kategori
+                        </label>
+
+                        <select
+                            name="category"
+                            value={formData.category}
+                            onChange={handleChange}
+                            className="w-full bg-[#202020] border border-white/10 rounded-xl px-4 py-3 text-white outline-none focus:border-[#FFB800] transition"
+                        >
+                            <option value="">Kategoriyani tanlang</option>
+                            <option value="burger">Burger</option>
+                            <option value="lavash">Lavash</option>
+                            <option value="hot-dog">Hot-Dog</option>
+                            <option value="pizza">Pizza</option>
+                            <option value="ichimliklar">Ichimliklar</option>
+                            <option value="boshqa-taomlar">Boshqa taomlar</option>
+                        </select>
+
+                    </div>
+
+                    {/* narx */}
+                    <div className="flex flex-col gap-2 ">
+
+                        <label className="text-sm text-gray-300">
+                            Mahsulot narxi (so'm)
+                        </label>
+
+                        <input
+                            name="price"
+                            value={formData.price}
+                            onChange={handleChange}
+                            type="number"
+                            placeholder="Masalan: 35000"
+                            min="0"
+                            className="w-full bg-[#202020] border border-white/10 rounded-xl px-4 py-3 text-white outline-none focus:border-[#FFB800] transition"
+                        />
+
+                    </div>
+                </div>
+
+                {/* rasim */}
+                <div className="flex flex-col gap-2 ">
+
+                    <label className="text-sm text-gray-300">
+                        Mahsulot rasmi
+                    </label>
+
+                    <input
+                        type="file"
+                        onChange={(e) =>
+                            setFormData((prev) => ({
+                                ...prev,
+                                image: e.target.files[0],
+                            }))
+                        }
+                        accept="image/*"
+                        className="w-full bg-[#202020] border border-white/10 rounded-xl px-4 py-3 text-gray-400 file:bg-[#FFB800] file:text-black file:border-0 file:rounded-lg file:px-3 file:py-2 file:mr-4 file:font-medium"
+                    />
+
+                </div>
+
+                {/* Tavsif */}
+                <div className="flex flex-col gap-2 ">
+
+                    <label className="text-sm text-gray-300">
+                        Mahsulot tavsifi
+                    </label>
+
+                    <textarea
+                        name="description"
+                        value={formData.description}
+                        onChange={handleChange}
+                        rows="2"
+                        placeholder="Mahsulot haqida qisqacha ma'lumot..."
+                        className="w-full bg-[#202020] border border-white/10 rounded-xl px-4 py-3 text-white outline-none focus:border-[#FFB800] transition resize-none"
+                    />
+
+                </div>
+
+                {/* Tugmalar */}
+                <div className="flex items-center gap-3 ">
+
+                    <button
+                        type="button"
+                        onClick={onClose}
+                        className="flex-1 bg-[#202020] hover:bg-[#303030] text-white py-3 rounded-xl transition cursor-pointer"
+                    >
+                        Bekor qilish
+                    </button>
+
+                    <button
+                        type="submit"
+                        className="flex-1 bg-[#FFB800] hover:bg-[#e5a600] text-black font-semibold py-3 rounded-xl transition cursor-pointer"
+                    >
+                        Saqlash
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    );
+}
+
+export default AddProductModal;

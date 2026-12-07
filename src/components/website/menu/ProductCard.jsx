@@ -7,7 +7,7 @@ function ProductCard({ product }) {
             <div className="relative h-52 sm:h-56 bg-[#181818] overflow-hidden">
 
                 <img
-                    src={product.image}
+                    src={`http://localhost:5000${product.image}`}
                     alt={product.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />

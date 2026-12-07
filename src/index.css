@@ -29,3 +29,29 @@
 .animate-floating {
     animation: floatingScale 3s ease-in-out infinite;
 }
+
+/* scrol */
+/* Products scrollbar */
+.products-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.products-scroll::-webkit-scrollbar-track {
+  background: #111111;
+  border-radius: 10px;
+}
+
+.products-scroll::-webkit-scrollbar-thumb {
+  background: #FFB800;
+  border-radius: 10px;
+}
+
+.products-scroll::-webkit-scrollbar-thumb:hover {
+  background: #e5a600;
+}
+
+/* Firefox */
+.products-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #FFB800 #111111;
+}
