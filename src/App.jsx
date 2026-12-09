@@ -18,6 +18,7 @@ import Discounts from "./pages/admin/Discounts";
 import Categories from "./pages/admin/Categories";
 import Restaurant from "./pages/admin/Restaurant";
 import ProtectedRoute from "./pages/admin/ProtectedRoute";
+import ScrollToTop from "./components/ScrollToTop";
 
 // Website Layout
 function WebsiteLayout() {
@@ -32,6 +33,7 @@ function WebsiteLayout() {
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Routes>
 
         {/* Website Routes */}

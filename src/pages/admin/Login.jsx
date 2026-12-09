@@ -77,7 +77,7 @@ function Login() {
 
 
     return (
-        <div className="min-h-screen bg-[#080808] flex items-center justify-center text-white">
+        <div className="min-h-[100dvh] bg-[#080808] flex items-center justify-center text-white">
 
             <div className="w-full max-w-md bg-[#080808] md:bg-[#181818] p-8 rounded-2xl md:border border-white/10">
 

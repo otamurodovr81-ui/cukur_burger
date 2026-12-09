@@ -3,6 +3,9 @@ import { useState } from "react";
 
 function EditProductModal({ product, onClose, onProductUpdated }) {
 
+
+    const [isLoading, setIsLoading] = useState(false);
+
     const [formData, setFormData] = useState({
         name: product.name,
         category: product.category,
@@ -23,6 +26,8 @@ function EditProductModal({ product, onClose, onProductUpdated }) {
     // malumotni ozgartirish 
     const handleSubmit = async (e) => {
         e.preventDefault();
+
+        setIsLoading(true)
 
         try {
             const formDataToSend = new FormData();
@@ -58,6 +63,8 @@ function EditProductModal({ product, onClose, onProductUpdated }) {
 
         } catch (error) {
             console.log("Xatolik:", error);
+        } finally {
+            setIsLoading(false)
         }
     }
 
@@ -172,10 +179,19 @@ function EditProductModal({ product, onClose, onProductUpdated }) {
                     </button>
 
                     <button
+                        disabled={isLoading}
                         type="submit"
-                        className="flex-1 bg-[#FFB800] text-black font-semibold py-3 rounded-xl hover:bg-[#e5a600] transition  cursor-pointer"
+                        className={`flex-1  text-black font-semibold py-3 rounded-xl  transition  cursor-pointer ${isLoading ? "bg-[#FFB800]/20" : "bg-[#FFB800]"}`}
                     >
-                        Saqlash
+                        {isLoading ? (
+                                <>
+                                    Bajarilmoqda...
+                                </>
+                            ) : (
+                                <>
+                                  Saqlash                                   
+                                </>
+                            )}
                     </button>
                 </div>
             </form>
