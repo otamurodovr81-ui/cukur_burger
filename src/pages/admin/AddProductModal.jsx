@@ -1,7 +1,9 @@
 import { X } from "lucide-react";
 import { useState } from "react";
 
-function AddProductModal({ onClose , onProductAdded}) {
+function AddProductModal({ onClose, onProductAdded }) {
+    
+    const [isLoading, setIsLoading] = useState(false);
 
     const [formData, setFormData] = useState({
         name: "",
@@ -24,6 +26,8 @@ function AddProductModal({ onClose , onProductAdded}) {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
+        setIsLoading(true)
+
         try {
             const formDataToSend = new FormData();
 
@@ -31,7 +35,10 @@ function AddProductModal({ onClose , onProductAdded}) {
             formDataToSend.append("category", formData.category);
             formDataToSend.append("price", formData.price);
             formDataToSend.append("description", formData.description);
-            formDataToSend.append("image", formData.image);
+            
+            if (formData.image) {
+                formDataToSend.append("image", formData.image);
+            }
 
             const response = await fetch("https://cukur-burger-beckent-3.onrender.com/api/products", {
                 method: "POST",
@@ -45,7 +52,7 @@ function AddProductModal({ onClose , onProductAdded}) {
 
             if (!response.ok) {
                 throw new Error(data.message || "Xatolik yuz berdi");
-            } 
+            }
 
             console.log(data);
             onClose(); // Faqat muvaffaqiyatli saqlangandan keyin yopiladi
@@ -55,6 +62,8 @@ function AddProductModal({ onClose , onProductAdded}) {
         } catch (error) {
             console.log("Xatolik:", error);
             alert(error.message);
+        } finally {
+            setIsLoading(false)
         }
     };
 
@@ -202,10 +211,19 @@ function AddProductModal({ onClose , onProductAdded}) {
                     </button>
 
                     <button
+                        disabled={isLoading}
                         type="submit"
                         className="flex-1 bg-[#FFB800] hover:bg-[#e5a600] text-black font-semibold py-3 rounded-xl transition cursor-pointer"
                     >
-                        Saqlash
+                        {isLoading ? (
+                                <>
+                                    Joylanmoqda...
+                                </>
+                            ) : (
+                                <>
+                                  Saqlash                                   
+                                </>
+                            )}
                     </button>
 
                 </div>
