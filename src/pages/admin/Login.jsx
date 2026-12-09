@@ -1,10 +1,80 @@
 import { Eye, EyeOff, Lock, User } from "lucide-react";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function Login() {
 
 
     const [showPassword, setShowPassword] = useState(false);
+    
+    const [errors, setErrors] = useState({
+        login: "",
+        password: "",
+    });
+
+    const [formData, setFormData] = useState({
+        login: "",
+        password: "",
+    });
+    
+    // login porol xatosi
+    const [serverError, setServerError] = useState("");
+
+    const navigate = useNavigate();
+
+    const emailRegex = /^[a-zA-Z 0-9]{2,}$/;
+
+    
+    const handleLogin = async (e) => {
+        e.preventDefault();
+
+        const newErrors = {
+            login: "",
+            password: "",
+        };
+
+        if (!emailRegex.test(formData.login)) {
+            newErrors.login = "Login noto'g'ri kiritildi!";
+        }
+
+        if (!formData.password.trim()) {
+            newErrors.password = "Parolni kiriting!";
+        }
+
+        setErrors(newErrors);
+
+        if (newErrors.login || newErrors.password) {
+            return;
+        }
+
+        try {
+            const res = await fetch("http://localhost:5000/api/auth/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(formData),
+            });
+
+            const data = await res.json();
+
+            if (!res.ok) {
+                throw new Error(data.message);
+            }
+
+            
+            localStorage.setItem("adminToken", data.token);
+
+            console.log("Admin muvaffaqiyatli kirdi!");
+
+            navigate("/admin/products");
+
+        } catch (error) {
+            setServerError(error.message);
+        }
+    };
+
+
 
     return (
         <div className="min-h-screen bg-[#080808] flex items-center justify-center text-white">
@@ -19,7 +89,10 @@ function Login() {
                     Admin panelga xush kelibsiz
                 </p>
 
-                <form className="space-y-5">
+                <form
+                    onSubmit={handleLogin}
+                    className="space-y-5"
+                >
 
                     <div>
                         <label className="block mb-2 text-sm">
@@ -34,10 +107,20 @@ function Login() {
 
                             <input
                                 type="text"
+                                value={formData.login}
+                                onChange={(e) =>
+                                    setFormData({ ...formData, login: e.target.value })
+                                }
                                 placeholder="Loginni kiriting"
                                 className="w-full p-3 pl-10 rounded-lg bg-[#202020] border border-white/10 outline-none focus:border-[#FFB800]"
                             />
+                           
                         </div>
+                        {errors.login && (
+                            <p className="text-red-500 text-xs mt-2">
+                                {errors.login}
+                            </p>
+                        )}
                     </div>
 
                     <div>
@@ -53,18 +136,29 @@ function Login() {
 
                             <input
                                 type={showPassword ? "text" : "password"}
+                                value={formData.password}
+                                onChange={(e) =>
+                                    setFormData({ ...formData, password: e.target.value })
+                                }
                                 placeholder="Parolni kiriting"
                                 className="w-full p-3 pl-10 pr-10 rounded-lg bg-[#202020] border border-white/10 outline-none focus:border-[#FFB800]"
                             />
 
                             <button
                                 type="button"
-                                onClick={() => setShowPassword(!showPassword)}
+                                onClick={() => setShowPassword(!showPassword) }
                                 className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white transition-colors"
                             >
-                                {showPassword ? <Eye size={18} /> : <EyeOff size={18} /> }
+                                {showPassword ? <Eye size={18} /> : <EyeOff size={18} />}
                             </button>
+
+                            
                         </div>
+                        {errors.password && (
+                            <p className="text-red-500 text-xs mt-2">
+                                {errors.password}
+                            </p>
+                        )}
                     </div>
 
                     <button
@@ -73,6 +167,12 @@ function Login() {
                     >
                         Kirish
                     </button>
+
+                    {serverError && (
+                        <p className="text-red-500 text-sm text-center">
+                            {serverError}
+                        </p>
+                    )}
 
                 </form>
 

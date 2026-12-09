@@ -1,19 +1,23 @@
 import { Pencil, Search, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import AddProductModal from "./AddProductModal";
+import EditProductModal from "../../components/admin/products/EditProductModal";
+import DeleteProductModal from "../../components/admin/products/DeleteProductModal";
 
 function Products() {
 
     const [searchValue, setSearchValue] = useState("");
     const [selectedCategory, setSelectedCategory] = useState("all");
     const [isModalOpen, setIsModalOpen] = useState(false);
-
+    const [editingProduct, setEditingProduct] = useState(null);
+    const [selectedProduct, setSelectedProduct] = useState(null);
+    
     const [products, setProducts] = useState([]);
 
     // malumotlerni olish 
     const getProducts = async () => {
         try {
-            const response = await fetch("http://localhost:5000/api/products");
+            const response = await fetch("https://cukur-burger-beckent-3.onrender.com/api/products");
             const data = await response.json();
 
             setProducts(data);
@@ -27,29 +31,9 @@ function Products() {
         getProducts();
     }, []);
 
-    // delete
-    const handleDelete = async (id) => {
-        if (!window.confirm("Rostdan ham o'chirasizmi?")) return;
 
-        try {
-            const res = await fetch(`http://localhost:5000/api/products/${id}`, {
-                method: "DELETE",
-            });
-
-            if (!res.ok) {
-                throw new Error("Mahsulotni o'chirib bo'lmadi");
-            }
-
-            setProducts((prev) => prev.filter((p) => p._id !== id));
-
-        } catch (err) {
-            alert(err.message);
-        }
-    };
 
     
-
-
     const filteredProducts = products.filter((product) => {
         const matchesSearch = product.name
             .toLowerCase()
@@ -116,7 +100,7 @@ function Products() {
             </div>
 
             <span className="text-[#FFB800] flex gap-4 mt-4">
-               <h2> Jami maxsulot :</h2> {filteredProducts.length}
+                <h2> Jami maxsulot :</h2> {filteredProducts.length}
             </span>
 
 
@@ -177,12 +161,14 @@ function Products() {
                                 </span>
 
                                 <div className="flex items-center gap-4">
-                                    <button className="text-gray-300 p-2 rounded hover:bg-gray-800 cursor-pointer transition">
+                                    <button
+                                        onClick={() => setEditingProduct(product)}
+                                        className="text-gray-300 p-2 rounded hover:bg-gray-800 cursor-pointer transition">
                                         <Pencil size={18} />
                                     </button>
 
                                     <button
-                                        onClick={() => handleDelete(product._id)}
+                                        onClick={() => setSelectedProduct(product._id)}
                                         className="text-red-500 p-2 rounded hover:bg-gray-800 cursor-pointer transition">
                                         <Trash2 size={18} />
                                     </button>
@@ -194,13 +180,31 @@ function Products() {
                 </div>
             )}
 
+            {/* POST product Modal */}
             {isModalOpen && (
                 <AddProductModal
                     onClose={() => setIsModalOpen(false)}
                     onProductAdded={getProducts}
                 />
             )}
+
+            {/* Edit product Modal*/}
+            {editingProduct && (
+                <EditProductModal
+                    product={editingProduct}
+                    onClose={() => setEditingProduct(null)}
+                    onProductUpdated={getProducts}
+                />
+            )}
             
+            {/* Delete product Modal */}
+            {selectedProduct && (
+                <DeleteProductModal
+                    onClose={() => setSelectedProduct(null)}
+                    deleteProduct={selectedProduct}
+                    onProductUpdated={getProducts}
+                />
+            )}
         </>
     );
 }

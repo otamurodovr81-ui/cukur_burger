@@ -33,8 +33,11 @@ function AddProductModal({ onClose , onProductAdded}) {
             formDataToSend.append("description", formData.description);
             formDataToSend.append("image", formData.image);
 
-            const response = await fetch("http://localhost:5000/api/products", {
+            const response = await fetch("https://cukur-burger-beckent-3.onrender.com/api/products", {
                 method: "POST",
+                headers: {
+                    Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
+                },
                 body: formDataToSend,
             });
 
@@ -87,6 +90,7 @@ function AddProductModal({ onClose , onProductAdded}) {
 
                     <input
                         name="name"
+                        required
                         value={formData.name}
                         onChange={handleChange}
                         type="text"
@@ -107,6 +111,7 @@ function AddProductModal({ onClose , onProductAdded}) {
 
                         <select
                             name="category"
+                            required
                             value={formData.category}
                             onChange={handleChange}
                             className="w-full bg-[#202020] border border-white/10 rounded-xl px-4 py-3 text-white outline-none focus:border-[#FFB800] transition"
@@ -131,6 +136,7 @@ function AddProductModal({ onClose , onProductAdded}) {
 
                         <input
                             name="price"
+                            required
                             value={formData.price}
                             onChange={handleChange}
                             type="number"
@@ -151,6 +157,7 @@ function AddProductModal({ onClose , onProductAdded}) {
 
                     <input
                         type="file"
+                        required
                         onChange={(e) =>
                             setFormData((prev) => ({
                                 ...prev,
@@ -172,6 +179,7 @@ function AddProductModal({ onClose , onProductAdded}) {
 
                     <textarea
                         name="description"
+                        required
                         value={formData.description}
                         onChange={handleChange}
                         rows="2"

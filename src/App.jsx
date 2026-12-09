@@ -17,6 +17,7 @@ import Products from "./pages/admin/Products";
 import Discounts from "./pages/admin/Discounts";
 import Categories from "./pages/admin/Categories";
 import Restaurant from "./pages/admin/Restaurant";
+import ProtectedRoute from "./pages/admin/ProtectedRoute";
 
 // Website Layout
 function WebsiteLayout() {
@@ -45,11 +46,14 @@ function App() {
         {/* Admin Routes */}
         <Route path="/admin/login" element={<Login />} />
 
-        <Route path="/admin" element={<AdminLayout />}>
-          <Route path="products" element={<Products />} />
-          <Route path="discounts" element={<Discounts />} />
-          <Route path="categories" element={<Categories />} />
-          <Route path="restaurant" element={<Restaurant />} />
+        
+        <Route element={<ProtectedRoute />}>
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route path="products" element={<Products />} />
+            <Route path="discounts" element={<Discounts />} />
+            <Route path="categories" element={<Categories />} />
+            <Route path="restaurant" element={<Restaurant />} />
+          </Route>
         </Route>
 
       </Routes>

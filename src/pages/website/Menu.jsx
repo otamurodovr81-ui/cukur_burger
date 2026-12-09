@@ -32,7 +32,7 @@ function Menu() {
   // malumotlerni olish 
   const getProducts = async () => {
     try {
-      const response = await fetch("http://localhost:5000/api/products");
+      const response = await fetch("https://cukur-burger-beckent-3.onrender.com/api/products");
       const data = await response.json();
 
       setMalumot(data);
@@ -44,6 +44,12 @@ function Menu() {
 
   useEffect(() => {
     getProducts();
+
+    const interval = setInterval(() => {
+      getProducts();
+    }, 2000);
+
+    return () => clearInterval(interval);
   }, []);
   
 

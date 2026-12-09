@@ -1,0 +1,65 @@
+import {  X } from "lucide-react";
+
+function DeleteProductModal({ deleteProduct, onClose, onProductUpdated }) {
+
+    // delete
+    const handleDelete = async (id) => {
+
+        
+        try {
+            const res = await fetch(`https://cukur-burger-beckent-3.onrender.com/api/products/${id}`, {
+                method: "DELETE",
+                headers: {
+                    Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
+                },
+            });
+
+            if (!res.ok) {
+                throw new Error("Mahsulotni o'chirib bo'lmadi");
+            }
+
+            // setProducts((prev) => prev.filter((p) => p._id !== id));
+
+            await onProductUpdated();
+            onClose();
+
+        } catch (err) {
+            alert(err.message);
+        }
+    };
+
+    
+    return (
+        <div
+            // onClick={onClose}
+            className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4"
+            
+        >
+            <div
+                onClick={(e) => e.stopPropagation()}
+                className=" flex flex-col gap-8 items-center justify-center w-full max-w-sm bg-[#181818] border border-white/10 rounded-2xl p-6"
+            >
+
+                <h3 className="text-lg text-center font-semibold text-white">
+                        Haqiqatan ham o‘chirmoqchimisiz?
+                    </h3>
+                
+                <div className="flex items-center gap-6" >
+                    <button onClick={onClose} className="px-4 py-2 rounded-xl border border-white cursor-pointer" >
+                        Bekor qilish
+                    </button>
+                    <button
+                        onClick={() => handleDelete(deleteProduct)}
+                        className="px-4 py-2 rounded-xl bg-red-600 text-white border border-white cursor-pointer"
+                    >
+                        Ha, o'chirish
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+    );
+}
+
+export default DeleteProductModal;

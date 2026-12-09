@@ -1,6 +1,10 @@
 import { LogOut, Menu, User2 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 function AdminHeader({ setSidebarOpen }) {
+
+  const navigate = useNavigate();
+
   return (
     <header className="h-16 px-6 py-8 flex items-center justify-between bg-[#111111] border-b border-white/10">
       <div className="flex items-center gap-4">
@@ -22,7 +26,12 @@ function AdminHeader({ setSidebarOpen }) {
 
       </div>
 
-      <button className=" flex gap-2 items-center px-4 py-2 rounded-lg bg-[#FFB800] text-black hover:text-white transition  font-medium">
+      <button
+        onClick={() => {
+          localStorage.removeItem("adminToken");
+          navigate("/admin/login");
+        }}
+        className=" flex gap-2 items-center px-4 py-2 rounded-lg bg-[#FFB800] text-black hover:text-white transition  font-medium cursor-pointer">
         <LogOut size={18} />
         Chiqish
       </button>
