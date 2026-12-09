@@ -130,7 +130,7 @@ function Products() {
                             <div className="flex items-start md:items-center md:gap-6 gap-3">
 
                                 <img
-                                    src={`http://localhost:5000${product.image}`}
+                                    src={product.image}
                                     alt={product.name}
                                     className="w-20 h-20 shrink-0  border border-[#FFB800] rounded-xl object-cover"
                                 />

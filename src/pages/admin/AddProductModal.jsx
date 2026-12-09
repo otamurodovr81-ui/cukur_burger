@@ -54,6 +54,7 @@ function AddProductModal({ onClose , onProductAdded}) {
 
         } catch (error) {
             console.log("Xatolik:", error);
+            alert(error.message);
         }
     };
 
