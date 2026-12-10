@@ -76,7 +76,6 @@ function Discounts() {
                             </h2>
 
                             <button
-                                onClick={() => handleDelete(item.id)}
                                 className="text-red-500 mt-3"
                             >
                                 <Trash2 size={18} />
