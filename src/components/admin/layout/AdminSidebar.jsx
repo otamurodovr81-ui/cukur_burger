@@ -2,7 +2,6 @@ import { NavLink } from "react-router-dom";
 import {
   Utensils,
   Percent,
-  Tags,
   Store,
   X,
 } from "lucide-react";
@@ -58,20 +57,6 @@ function AdminSidebar({sidebarOpen, setSidebarOpen }) {
                 >
                     <Percent size={20} />
                     <span>Chegirmalar</span>
-                </NavLink>
-
-                <NavLink
-                    to="/admin/categories"
-                    onClick={() => setSidebarOpen(false)}
-                    className={({ isActive }) =>
-                        `flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${isActive
-                            ? "bg-[#FFB800] text-black font-semibold"
-                            : "text-gray-400 hover:bg-[#202020] hover:text-white"
-                        }`
-                    }
-                >
-                    <Tags size={20} />
-                    <span>Kategoriyalar</span>
                 </NavLink>
 
                 <NavLink

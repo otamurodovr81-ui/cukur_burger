@@ -1,5 +1,6 @@
 import { X } from "lucide-react";
 import { useState } from "react";
+import Swal from "sweetalert2";
 
 function EditProductModal({ product, onClose, onProductUpdated }) {
 

@@ -50,8 +50,35 @@ function Discounts() {
 
             await getDiscounts();
 
+            
+            Swal.fire({
+                toast: true,
+                position: "top",
+                icon: "success",
+                title: "Maxsulot o'chirildi",
+                showConfirmButton: false,
+                timer: 3500,
+                timerProgressBar: true,
+                                    
+                background: "#FFB800", // fon rangi
+                color: "#000",         // matn rangi
+                iconColor: "#000",     // ikonka rangi
+            });
+            
+
         } catch (error) {
-            alert(error.message);
+            Swal.fire({
+                toast: true,
+                position: "top",
+                icon: "error",
+                title: "Xatolik",
+                text: error.message,
+                showConfirmButton: false,
+                timer: 3500,
+                timerProgressBar: true,
+                background: "#181818",
+                color: "#fff",
+            });
         }
     };
 
@@ -90,29 +117,49 @@ function Discounts() {
                     </p>
                 </div>
             ) : (
-                <div className=" mt-6 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-                        {discounts.map((item) => (
-                            <div
-                                key={item._id}
-                                className=" relative flex justify-between bg-[#181818] rounded-xl p-4"
-                            >
-                                <div>
-                                    <h2 className="font-semibold">
-                                        {item.name}
-                                    </h2>
-                                    <h2 className="text-[#FFB800] mt-2">
-                                        {item.discount} %
-                                    </h2>
-                                </div>
-
-                                <button
-                                    onClick={() => handleDelete(item._id)}
-                                    className="absolute top-4 right-4 px-2 py-2 rounded hover:bg-gray-800 text-red-500 cursor-pointer"
-                                >
-                                    <Trash2 size={18} />
-                                </button>
+                <div className="mt-6 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                    {discounts.map((item) => (
+                        <div
+                            key={item._id}
+                            className="relative flex items-center gap-4 bg-[#181818] rounded-xl p-4"
+                        >
+                            {/* Rasm */}
+                            <div className="w-30 h-30 shrink-0 rounded-lg overflow-hidden bg-[#202020]">
+                                <img
+                                    src={item.image}
+                                    alt={item.name}
+                                    className="w-full h-full object-cover"
+                                />
                             </div>
-                        ))}
+
+                            {/* Ma'lumotlar */}
+                            <div className="min-w-0 pr-8">
+                                <h2 className="font-semibold truncate">
+                                    {item.name}
+                                </h2>
+
+                                <p className="text-[#FFB800] mt-1 font-semibold">
+                                    -{item.discount}%
+                                </p>
+
+                                <p className="text-gray-500 text-sm line-through mt-1">
+                                    {Number(item.price).toLocaleString("uz-UZ")} so'm
+                                </p>
+
+                                <p className="text-white font-bold">
+                                    {Number(item.discountPrice).toLocaleString("uz-UZ")} so'm
+                                </p>
+                            </div>
+
+                            {/* O'chirish */}
+                            <button
+                                onClick={() => handleDelete(item._id)}
+                                className="absolute top-4 right-4 px-2 py-2 rounded hover:bg-gray-800 text-red-500 cursor-pointer"
+                            >
+                                <Trash2 size={18} />
+                            </button>
+                        </div>
+                    ))}
                 </div>
             )}
 
