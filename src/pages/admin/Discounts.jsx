@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Plus, Percent, Trash2 } from "lucide-react";
 import AddDiscountModal from "../../components/admin/discounts/AddDiscountModal";
+import Swal from "sweetalert2";
 
 function Discounts() {
     
@@ -31,6 +32,21 @@ function Discounts() {
 
     // Chegirmani o'chirish
     const handleDelete = async (id) => {
+
+        const confirm = await Swal.fire({
+            title: "Ishonchingiz komilmi?",
+            text: "Bu chegirma butunlay o'chiriladi!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Ha, o'chirilsin",
+            cancelButtonText: "Bekor qilish",
+            background: "#181818",
+            color: "#fff",
+            confirmButtonColor: "#FFB800",
+            cancelButtonColor: "#555",
+        });
+
+        if (!confirm.isConfirmed) return;
         try {
             const response = await fetch(
                 `https://cukur-burger-beckent-3.onrender.com/api/discounts/${id}`,
@@ -124,7 +140,7 @@ function Discounts() {
                             className="relative flex items-center gap-4 bg-[#181818] rounded-xl p-4"
                         >
                             {/* Rasm */}
-                            <div className="w-30 h-30 shrink-0 rounded-lg overflow-hidden bg-[#202020]">
+                            <div className="w-28 h-28  shrink-0 rounded-lg overflow-hidden bg-[#202020]">
                                 <img
                                     src={item.image}
                                     alt={item.name}

@@ -1,6 +1,7 @@
-import { Eye, EyeOff, Lock, User } from "lucide-react";
+import { Eye, EyeOff, Loader2, Lock, User } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import Swal from "sweetalert2";
 
 function Login() {
 
@@ -19,6 +20,8 @@ function Login() {
     
     // login porol xatosi
     const [serverError, setServerError] = useState("");
+
+    const [isLoading, setIsLoading] = useState(false);
 
     const navigate = useNavigate();
 
@@ -48,6 +51,9 @@ function Login() {
         }
 
         try {
+
+            setIsLoading(true)
+            
             const res = await fetch("https://cukur-burger-beckent-3.onrender.com/api/auth/login", {
                 method: "POST",
                 headers: {
@@ -67,10 +73,27 @@ function Login() {
 
             console.log("Admin muvaffaqiyatli kirdi!");
 
+            Swal.fire({
+                toast: true,
+                position: "top",
+                icon: "success",
+                title: "Admin Panel",
+                showConfirmButton: false,
+                timer: 4000,
+                timerProgressBar: true,
+            
+                background: "#FFB800", // fon rangi
+                color: "#000",         // matn rangi
+                iconColor: "#000",     // ikonka rangi
+            });
+
             navigate("/admin/products");
+
 
         } catch (error) {
             setServerError(error.message);
+        } finally {
+            setIsLoading(false)
         }
     };
 
@@ -146,7 +169,7 @@ function Login() {
 
                             <button
                                 type="button"
-                                onClick={() => setShowPassword(!showPassword) }
+                                onClick={() => setShowPassword(!showPassword)}
                                 className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white transition-colors"
                             >
                                 {showPassword ? <Eye size={18} /> : <EyeOff size={18} />}
@@ -163,9 +186,17 @@ function Login() {
 
                     <button
                         type="submit"
-                        className="w-full bg-[#FFB800] text-black font-bold py-3 rounded-lg hover:bg-[#e6a600] transition cursor-pointer"
+                        disabled={isLoading}
+                        className={`w-full text-black font-bold py-3 rounded-lg  transition cursor-pointer ${isLoading ? "bg-[#FFB800]/20" : "bg-[#FFB800]"}`}
                     >
-                        Kirish
+                        {isLoading ? (
+                            <>
+                                <Loader2 size={20} className="animate-spin mx-auto" />
+                                
+                            </>
+                        ) : (
+                            "Kirish"
+                        )}
                     </button>
 
                     {serverError && (

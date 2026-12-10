@@ -1,7 +1,29 @@
 import { LogOut, Menu, User2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import Swal from "sweetalert2";
 
 function AdminHeader({ setSidebarOpen }) {
+
+  // chiqish
+  async function handleLogout() {
+    const result = await Swal.fire({
+      title: "Ishonchingiz komilmi?",
+      text: "Admin qismidan chiqmoqchimisiz?",
+      icon: "question",
+      showCancelButton: true,
+      confirmButtonText: "Ha, chiqish",
+      cancelButtonText: "Bekor qilish",
+      background: "#181818",
+      color: "#fff",
+      confirmButtonColor: "#FFB800",
+      cancelButtonColor: "#555",
+    });
+
+    if (!result.isConfirmed) return;
+
+    localStorage.removeItem("adminToken");
+    navigate("/admin/login");
+  }
 
   const navigate = useNavigate();
 
@@ -27,10 +49,7 @@ function AdminHeader({ setSidebarOpen }) {
       </div>
 
       <button
-        onClick={() => {
-          localStorage.removeItem("adminToken");
-          navigate("/admin/login");
-        }}
+        onClick={() => handleLogout()}
         className=" flex gap-2 items-center px-4 py-2 rounded-lg bg-[#FFB800] text-black hover:text-white transition  font-medium cursor-pointer">
         <LogOut size={18} />
         Chiqish
