@@ -26,7 +26,7 @@ function Discounts() {
     };
     
     useEffect(() => {
-        getDiscounts
+        getDiscounts();
     }, []);
 
 
