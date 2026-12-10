@@ -73,11 +73,11 @@ function AddDiscountModal({ onClose }) {
     return (
         <>
             <div
-                onSubmit={handleSubmit}
                 onClick={onClose}
                 className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
             
                 <form
+                    onSubmit={handleSubmit}
                     onClick={(e) => e.stopPropagation()}
                     className="flex flex-col gap-6 w-full max-w-lg bg-[#181818] border border-white/10 rounded-2xl p-6"
                 >
