@@ -1,5 +1,6 @@
 import { X } from "lucide-react";
 import { useState } from "react";
+import Swal from "sweetalert2";
 
 function AddDiscountModal({ onClose, onDiscountAdded }) {
     
@@ -77,7 +78,15 @@ function AddDiscountModal({ onClose, onDiscountAdded }) {
             });
             
         } catch (error) {
-            alert(error.message);
+            
+            Swal.fire({
+                icon: "error",
+                title: "Xatolik",
+                text: error.message,
+                background: "#181818",
+                color: "#fff",
+                confirmButtonColor: "#FFB800",
+            });
         } finally {
             setIsLoading(false);
         }
