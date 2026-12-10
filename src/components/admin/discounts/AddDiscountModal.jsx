@@ -62,6 +62,20 @@ function AddDiscountModal({ onClose, onDiscountAdded }) {
             await onDiscountAdded();
             onClose();
 
+            Swal.fire({
+                toast: true,
+                position: "top-end",
+                icon: "success",
+                title: "Chegirma qo'shildi",
+                showConfirmButton: false,
+                timer: 2000,
+                timerProgressBar: true,
+
+                background: "#FFB800", // fon rangi
+                color: "#000",         // matn rangi
+                iconColor: "#000",     // ikonka rangi
+            });
+            
         } catch (error) {
             alert(error.message);
         } finally {

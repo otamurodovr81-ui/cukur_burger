@@ -91,23 +91,28 @@ function Discounts() {
                 </div>
             ) : (
                 <div className=" mt-6 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-                    {discounts.map((item) => (
-                        <div
-                            key={item._id}
-                            className="bg-[#181818] rounded-xl p-4"
-                        >
-                            <h2 className="font-semibold">
-                                {item.name}
-                            </h2>
-
-                            <button
-                                onClick={()=> handleDelete(item._id)}
-                                className="text-red-500 mt-3"
+                        {discounts.map((item) => (
+                            <div
+                                key={item._id}
+                                className=" relative flex justify-between bg-[#181818] rounded-xl p-4"
                             >
-                                <Trash2 size={18} />
-                            </button>
-                        </div>
-                    ))}
+                                <div>
+                                    <h2 className="font-semibold">
+                                        {item.name}
+                                    </h2>
+                                    <h2 className="text-[#FFB800] mt-2">
+                                        {item.discount} %
+                                    </h2>
+                                </div>
+
+                                <button
+                                    onClick={() => handleDelete(item._id)}
+                                    className="absolute top-4 right-4 px-2 py-2 rounded hover:bg-gray-800 text-red-500 cursor-pointer"
+                                >
+                                    <Trash2 size={18} />
+                                </button>
+                            </div>
+                        ))}
                 </div>
             )}
 

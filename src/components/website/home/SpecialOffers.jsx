@@ -4,14 +4,39 @@ import { ArrowRight, Clock, Percent } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../../../context/LanguageContext";
 
-const offers = [
-    
-];
 
 function SpecialOffers() {
     const [activeIndex, setActiveIndex] = useState(0);
+    const [offers, setOffers] = useState([]);
+    const [isLoading, setIsLoading] = useState(true);
 
-    const { t } = useLanguage();
+    const { t } = useLanguage(); 
+
+    // Backenddan chegirmalarni olish
+    useEffect(() => {
+        const getOffers = async () => {
+            try {
+                const response = await fetch(
+                    "https://cukur-burger-beckent-3.onrender.com/api/discounts"
+                );
+
+                if (!response.ok) {
+                    throw new Error("Chegirmalarni olishda xatolik!");
+                }
+
+                const data = await response.json();
+
+                setOffers(data);
+
+            } catch (error) {
+                console.log("Xatolik:", error);
+            } finally {
+                setIsLoading(false);
+            }
+        };
+
+        getOffers();
+    }, []);
 
     // Avtomatik slider
     useEffect(() => {
@@ -22,7 +47,7 @@ function SpecialOffers() {
         }, 3500);
 
         return () => clearInterval(interval);
-    }, []);
+    }, [offers.length]);
 
     const offer = offers[activeIndex];
 
@@ -39,7 +64,7 @@ function SpecialOffers() {
                         </p>
 
                         <h2 className="text-2xl md:text-4xl font-extrabold">
-                            {t.offersTitle1 }{" "}
+                            {t.offersTitle1}{" "}
                             <span className="text-[#FFB800]">
                                 {t.offersTitle2}
                             </span>
@@ -61,26 +86,34 @@ function SpecialOffers() {
                 </div>
 
                 {/* Chegirmalar mavjud bo'lsa */}
-                {offers.length > 0 ? (
+                {isLoading ? (
+                    <div className="bg-[#1A1A1A] border border-white/10 rounded-2xl min-h-[350px] flex items-center justify-center">
+                        <h2 className="text-gray-400 text-lg">
+                            Chegirmalar yuklanmoqda...
+                        </h2>
+                    </div>
+                ) : offers.length > 0 ? (
                     <>
                         {/* Slider card */}
                         <div
-                            key={offer.id}
+                            key={offer._id}
                             className="grid grid-cols-1 sm:grid-cols-2 bg-[#1A1A1A] border border-white/10 rounded-2xl overflow-hidden "
                         >
 
                             {/* Rasm */}
-                            <div className="relative h-64 sm:h-[350px] bg-[#222222] overflow-hidden">
+                            <div className="relative h-64 sm:h-[350px] bg-[#222222] p-6 overflow-hidden">
 
-                                <span className="absolute top-5 left-5 z-10 border bg-[#FFB800] text-black px-4 py-2 rounded-lg font-extrabold ">
-                                    {offer.discount}
+                                <span className="absolute top-3 left-2 z-10 bg-[#FFB800] text-black px-4 py-2 rounded-lg font-extrabold">
+                                    -{offer.discount}%
                                 </span>
 
-                                <img
-                                    src={offer.image}
-                                    alt={offer.name}
-                                    className="w-full h-full object-cover"
-                                />
+                                <div className="w-full h-full rounded-xl overflow-hidden">
+                                    <img
+                                        src={offer.image}
+                                        alt={offer.name}
+                                        className="w-full h-full object-cover rounded-xl"
+                                    />
+                                </div>
 
                             </div>
 
@@ -103,11 +136,13 @@ function SpecialOffers() {
                                 <div className="mt-6">
 
                                     <p className="text-gray-500 line-through text-sm">
-                                        {offer.oldPrice} so'm
+                                        {Number(offer.price).toLocaleString("uz-UZ")} so'm
                                     </p>
 
                                     <p className="text-[#FFB800] text-3xl font-extrabold mt-1">
-                                        {offer.newPrice} so'm
+                                        <p className="text-[#FFB800] text-3xl font-extrabold mt-1">
+                                            {Number(offer.discountPrice).toLocaleString("uz-UZ")} so'm
+                                        </p>
                                     </p>
 
                                 </div>
@@ -130,11 +165,10 @@ function SpecialOffers() {
                                         key={item.id}
                                         onClick={() => setActiveIndex(index)}
                                         aria-label={`${item.name} aksiyasi`}
-                                        className={`h-2 rounded-full transition-all duration-300 ${
-                                            activeIndex === index
-                                                ? "w-8 bg-[#FFB800]"
-                                                : "w-2 bg-gray-600 hover:bg-gray-400"
-                                        }`}
+                                        className={`h-2 rounded-full transition-all duration-300 ${activeIndex === index
+                                            ? "w-8 bg-[#FFB800]"
+                                            : "w-2 bg-gray-600 hover:bg-gray-400"
+                                            }`}
                                     />
                                 ))}
 

@@ -1,10 +1,11 @@
 
-import { Beef, Sandwich, Pizza, CupSoda } from "lucide-react";
+import { Beef, Sandwich, Pizza, CupSoda,  } from "lucide-react";
 import { FaHamburger, FaHotdog } from "react-icons/fa";
 import { FiMenu } from "react-icons/fi";
 import { GiTacos } from "react-icons/gi";
 import { LuSandwich } from "react-icons/lu";
 import { useLanguage } from "../../../context/LanguageContext";
+import { Link } from "react-router-dom";
 
 
 const categories = [
@@ -61,12 +62,12 @@ function Categories() {
                         const Icon = category.icon;
 
                         return (
-                            <a
-                                href="http://localhost:5173/menu"
+                            <Link
+                                to="/menu"
                                 key={category.id}
-                                className="group bg-[#FFB800] rounded-xl p-6 text-center hover:-translate-y-2 transition duration-300 "
+                                className="group block bg-[#FFB800] rounded-xl p-6 text-center hover:-translate-y-2 transition duration-300"
                             >
-                                <div className="w-16 h-16 mx-auto flex items-center justify-center rounded-2xl text-black  transition">
+                                <div className="w-16 h-16 mx-auto flex items-center justify-center rounded-2xl text-black transition">
                                     <Icon size={30} />
                                 </div>
 
@@ -77,7 +78,7 @@ function Categories() {
                                 <p className="text-sm text-gray-800 mt-2">
                                     {t[category.description]}
                                 </p>
-                            </a>
+                            </Link>
                         );
                     })}
                 </div>

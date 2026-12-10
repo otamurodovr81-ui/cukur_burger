@@ -68,7 +68,7 @@ const uz = {
 
     footerPhone: "Telefon",
     footerAddress: "Manzil",
-    footerAddressValue: "Toshkent shahri",
+    footerAddressValue: "Xorazim Urganch",
     footerWorkHours: "Ish vaqti",
 
     footerRights: "Barcha huquqlar himoyalangan.",
