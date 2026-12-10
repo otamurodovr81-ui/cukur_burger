@@ -29,6 +29,31 @@ function Discounts() {
         getDiscounts();
     }, []);
 
+    // Chegirmani o'chirish
+    const handleDelete = async (id) => {
+        try {
+            const response = await fetch(
+                `https://cukur-burger-beckent-3.onrender.com/api/discounts/${id}`,
+                {
+                    method: "DELETE",
+                    headers: {
+                        Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
+                    },
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "O'chirishda xatolik!");
+            }
+
+            await getDiscounts();
+
+        } catch (error) {
+            alert(error.message);
+        }
+    };
 
     return (
         <div className=" text-white">
@@ -76,6 +101,7 @@ function Discounts() {
                             </h2>
 
                             <button
+                                onClick={()=> handleDelete(item._id)}
                                 className="text-red-500 mt-3"
                             >
                                 <Trash2 size={18} />

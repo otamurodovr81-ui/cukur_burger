@@ -1,7 +1,7 @@
 import { X } from "lucide-react";
 import { useState } from "react";
 
-function AddDiscountModal({ onClose }) {
+function AddDiscountModal({ onClose, onDiscountAdded }) {
     
     // const [price, setPrice] = useState("");
     // const [discount, setDiscount] = useState("");
@@ -58,7 +58,6 @@ function AddDiscountModal({ onClose }) {
                 throw new Error(result.message || "Xatolik yuz berdi!");
             }
 
-            alert("Chegirma muvaffaqiyatli qo'shildi!");
 
             await onDiscountAdded();
             onClose();
@@ -192,7 +191,10 @@ function AddDiscountModal({ onClose }) {
                         </p>
 
                         <h3 className="text-[#FFB800] text-xl font-bold">
-                            {Number(discountPrice).toLocaleString("uz-UZ")} so'm
+                            {discountPrice > 0
+                                ? `${Math.round(discountPrice).toLocaleString("uz-UZ")} so'm`
+                                : "0 so'm"
+                            }
                         </h3>
                     </div>
             
@@ -240,6 +242,7 @@ function AddDiscountModal({ onClose }) {
                     <div className="flex items-center gap-3 ">
             
                         <button
+                            onClick={onClose}
                             type="button"
                             className="flex-1 bg-[#202020] hover:bg-[#303030] text-white py-3 rounded-xl transition cursor-pointer"
                         >

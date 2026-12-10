@@ -1,8 +1,8 @@
 import { Pencil, Search, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
-import AddProductModal from "./AddProductModal";
 import EditProductModal from "../../components/admin/products/EditProductModal";
 import DeleteProductModal from "../../components/admin/products/DeleteProductModal";
+import AddProductModal from "../../components/admin/products/AddProductModal";
 
 function Products() {
 
