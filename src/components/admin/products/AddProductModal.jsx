@@ -1,5 +1,6 @@
 import { X } from "lucide-react";
 import { useState } from "react";
+import Swal from "sweetalert2";
 
 function AddProductModal({ onClose, onProductAdded }) {
     
@@ -57,11 +58,36 @@ function AddProductModal({ onClose, onProductAdded }) {
             console.log(data);
             onClose(); // Faqat muvaffaqiyatli saqlangandan keyin yopiladi
             await onProductAdded();
+
+            Swal.fire({
+                toast: true,
+                position: "top",
+                icon: "success",
+                title: "Maxsulot qo'shildi",
+                showConfirmButton: false,
+                timer: 3500,
+                timerProgressBar: true,
+            
+                background: "#FFB800", // fon rangi
+                color: "#000",         // matn rangi
+                iconColor: "#000",     // ikonka rangi
+            });
             
 
         } catch (error) {
             console.log("Xatolik:", error);
-            alert(error.message);
+            Swal.fire({
+                toast: true,
+                position: "top",
+                icon: "error",
+                title: "Xatolik",
+                text: error.message,
+                showConfirmButton: false,
+                timer: 3500,
+                timerProgressBar: true,
+                background: "#181818",
+                color: "#fff",
+            });
         } finally {
             setIsLoading(false)
         }

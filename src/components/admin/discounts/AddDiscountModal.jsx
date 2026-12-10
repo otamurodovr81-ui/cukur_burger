@@ -65,11 +65,11 @@ function AddDiscountModal({ onClose, onDiscountAdded }) {
 
             Swal.fire({
                 toast: true,
-                position: "top-end",
+                position: "top",
                 icon: "success",
                 title: "Chegirma qo'shildi",
                 showConfirmButton: false,
-                timer: 2000,
+                timer: 3500,
                 timerProgressBar: true,
 
                 background: "#FFB800", // fon rangi
@@ -80,12 +80,16 @@ function AddDiscountModal({ onClose, onDiscountAdded }) {
         } catch (error) {
             
             Swal.fire({
+                toast: true,
+                position: "top",
                 icon: "error",
                 title: "Xatolik",
                 text: error.message,
+                showConfirmButton: false,
+                timer: 3500,
+                timerProgressBar: true,
                 background: "#181818",
                 color: "#fff",
-                confirmButtonColor: "#FFB800",
             });
         } finally {
             setIsLoading(false);

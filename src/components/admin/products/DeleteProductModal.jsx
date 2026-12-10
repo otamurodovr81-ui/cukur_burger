@@ -23,8 +23,33 @@ function DeleteProductModal({ deleteProduct, onClose, onProductUpdated }) {
             await onProductUpdated();
             onClose();
 
+            Swal.fire({
+                toast: true,
+                position: "top",
+                icon: "success",
+                title: "Maxsulot o'chirildi",
+                showConfirmButton: false,
+                timer: 3500,
+                timerProgressBar: true,
+                        
+                background: "#FFB800", // fon rangi
+                color: "#000",         // matn rangi
+                iconColor: "#000",     // ikonka rangi
+            });
+
         } catch (err) {
-            alert(err.message);
+            Swal.fire({
+                toast: true,
+                position: "top",
+                icon: "error",
+                title: "Xatolik",
+                text: error.message,
+                showConfirmButton: false,
+                timer: 3500,
+                timerProgressBar: true,
+                background: "#181818",
+                color: "#fff",
+            });
         }
     };
 
