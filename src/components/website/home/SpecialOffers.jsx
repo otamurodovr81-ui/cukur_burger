@@ -5,27 +5,7 @@ import { Link } from "react-router-dom";
 import { useLanguage } from "../../../context/LanguageContext";
 
 const offers = [
-    // Hozircha chegirmalar yo'q.
-    // Keyinchalik admin paneldan qo'shiladi.
-
-    {
-        id: 1,
-        name: "Cheese Burger",
-        description: "Ikki qavatli pishloq va shirali mol go'shti",
-        oldPrice: "50 000",
-        newPrice: "40 000",
-        discount: "-20%",
-        image: "https://avatars.mds.yandex.net/i?id=b9b17285921a1262488291e002a45b9dc671f464-5236580-images-thumbs&n=13",
-    },
-    {
-        id: 2,
-        name: "Chicken Lavash",
-        description: "Mazali tovuq go'shti va maxsus sous",
-        oldPrice: "40 000",
-        newPrice: "30 000",
-        discount: "-25%",
-        image: "https://imageproxy.wolt.com/assets/677594c638fe440fb19bab3a",
-    },
+    
 ];
 
 function SpecialOffers() {
