@@ -75,7 +75,7 @@ function PopularFoods() {
                 toast: true,
                 position: "top",
                 icon: "success",
-                title: "Taom o'chirild",
+                title: "Maxsulot o'chirild",
                 showConfirmButton: false,
                 timer: 3500,
                 timerProgressBar: true,
