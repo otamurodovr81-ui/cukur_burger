@@ -68,7 +68,7 @@ const ru = {
 
     footerPhone: "Телефон",
     footerAddress: "Адрес",
-    footerAddressValue: "город Ташкент",
+    footerAddressValue: "Хорезм, Ургенч",
     footerWorkHours: "Время работы",
 
     footerRights: "Все права защищены.",

@@ -142,7 +142,7 @@ function AddDiscountModal({ onClose, onDiscountAdded }) {
                     </div>
             
 
-                    <div className=" flex items-center justify-between ">
+                    <div className=" flex items-center justify-between gap-4">
                          {/* Asl narx */}
                         <div className="flex flex-col gap-2">
                             <label className="text-sm text-gray-300">

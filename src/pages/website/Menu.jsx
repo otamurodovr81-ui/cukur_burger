@@ -43,13 +43,9 @@ function Menu() {
   };
 
   useEffect(() => {
+
     getProducts();
 
-    const interval = setInterval(() => {
-      getProducts();
-    }, 9000);
-
-    return () => clearInterval(interval);
   }, []);
   
 

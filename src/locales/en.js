@@ -68,7 +68,7 @@ const en = {
 
     footerPhone: "Phone",
     footerAddress: "Address",
-    footerAddressValue: "Tashkent city",
+    footerAddressValue: "Khorezm, Urgench",
     footerWorkHours: "Working hours",
 
     footerRights: "All rights reserved.",

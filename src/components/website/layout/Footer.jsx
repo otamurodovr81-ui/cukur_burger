@@ -176,7 +176,7 @@ function Footer() {
                       {contact.link ? (
                         <a
                           href={contact.link}
-                          className="text-gray-300  min-[320px]:text-[11px] md:text-sm hover:text-[#FFB800] transition"
+                          className="text-gray-300  min-[320px]:text-[12px] md:text-sm hover:text-[#FFB800] transition"
                         >
                           {contact.value}
                         </a>

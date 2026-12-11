@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../../../context/LanguageContext";
 import { useEffect, useState } from "react";
+import { FaStar } from "react-icons/fa";
 
 function PopularProducts() {
     const { t } = useLanguage();
@@ -96,9 +97,19 @@ function PopularProducts() {
                                         {product.description}
                                     </p>
 
-                                    <p className="text-[#FFB800] text-xl font-bold mt-4">
+                                    <div className="flex items-center mt-4 justify-between">
+                                        <p className=" text-[#FFB800] text-xl font-bold ">
                                         {Number(product.price).toLocaleString("uz-UZ")} so'm
-                                    </p>
+                                        </p>
+                                        
+                                        <div className="flex items-center text-[#FFB800] gap-1">
+                                            <FaStar />
+                                            <FaStar />
+                                            <FaStar />
+                                            <FaStar />
+                                            <FaStar />
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         ))}

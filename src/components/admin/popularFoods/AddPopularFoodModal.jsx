@@ -45,16 +45,19 @@ function AddPopularFoodModal({ onClose, onFoodAdded }) {
 
             await onFoodAdded();
             onClose();
-
+            
             Swal.fire({
                 toast: true,
                 position: "top",
                 icon: "success",
-                title: "Mashhur taom qo'shildi!",
+                title: "Chegirma qo'shildi",
                 showConfirmButton: false,
                 timer: 3500,
-                background: "#FFB800",
-                color: "#000",
+                timerProgressBar: true,
+                        
+                background: "#FFB800", // fon rangi
+                color: "#000",         // matn rangi
+                iconColor: "#000",     // ikonka rangi
             });
 
         } catch (error) {
