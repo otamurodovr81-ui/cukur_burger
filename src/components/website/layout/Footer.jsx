@@ -35,8 +35,8 @@ function Footer() {
     {
       icon: Phone,
       title: "footerPhone",
-      value: "+998 90 123 45 67",
-      link: "tel:+998901234567",
+      value: "+998 99 450 67 67",
+      link: "tel:+998994506767",
     },
     {
       icon: MapPin,
@@ -46,7 +46,7 @@ function Footer() {
     {
       icon: Clock,
       title: "footerWorkHours",
-      value: "09:00 — 23:00",
+      value: "10:00 — 23:00",
     },
   ];
 
@@ -72,7 +72,7 @@ function Footer() {
             <div className="flex items-center gap-3 mt-6">
 
               <a
-                href="#"
+                href="https://instagram.com/cukur_burger"
                 aria-label="Instagram"
                 className="w-10 h-10 rounded-xl bg-[#FFB800] md:bg-white/5 flex items-center justify-center text-black md:text-gray-400 hover:bg-[#FFB800] hover:text-black transition"
               >
@@ -80,7 +80,7 @@ function Footer() {
               </a>
 
               <a
-                href="#"
+                href="https://t.me/cukur_burger"
                 aria-label="Telegram"
                 className="w-10 h-10 rounded-xl bg-[#FFB800] md:bg-white/5 flex items-center justify-center text-black md:text-gray-400 hover:bg-[#FFB800] hover:text-black transition"
               >

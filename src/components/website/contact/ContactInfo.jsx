@@ -20,7 +20,7 @@ function ContactInfo() {
                     <div className="w-full lg:w-1/2 flex flex-col gap-4 animate-fade-in">
 
                         {/* Restoran telefoni */}
-                        <a  href="tel:+998901234567"
+                        <a  href="tel:+998994506767"
                             className="flex items-center gap-4 bg-[#1A1A1A] border border-white/10 rounded-2xl p-5 hover:border-[#FFB800]/50 transition">
                             <div className="w-14 h-14 shrink-0 flex items-center justify-center rounded-xl bg-[#FFB800]/10 text-[#FFB800]">
                                 <Phone size={25} />
@@ -31,7 +31,7 @@ function ContactInfo() {
                                     {t.contactPhoneTitle}
                                 </h3>
                                 <span  className="text-[#FFB800] mt-1 block">
-                                    +998 90 123 45 67
+                                    +998 99 450 67 67
                                 </span>
                                 <p className="text-gray-500 text-sm mt-1">
                                     {t.contactPhoneDesc}
@@ -40,7 +40,7 @@ function ContactInfo() {
                         </a>
 
                         {/* Dastavka */}
-                        <a  href="tel:+998911234567"
+                        <a  href="tel:+998912776767"
                             className="flex items-center gap-4 bg-[#1A1A1A] border border-white/10 rounded-2xl p-5 hover:border-[#FFB800]/50 transition">
                             <div className="w-14 h-14 shrink-0 flex items-center justify-center rounded-xl bg-[#FFB800]/10 text-[#FFB800]">
                                 <Truck size={25} />
@@ -51,7 +51,7 @@ function ContactInfo() {
                                     {t.contactDeliveryTitle}
                                 </h3>
                                 <span  className="text-[#FFB800] mt-1 block">
-                                    +998 91 123 45 67
+                                    +998 91 277 67 67
                                 </span>
                                 <p className="text-gray-500 text-sm mt-1">
                                     {t.contactDeliveryDesc}
@@ -70,7 +70,7 @@ function ContactInfo() {
                                   {t.contactHoursTitle}
                                 </h3>
                                 <p className="text-[#FFB800] mt-1">
-                                    09:00 – 23:00
+                                    10:00 – 23:00
                                 </p>
                                 <p className="text-gray-500 text-sm mt-1">
                                     {t.contactHoursDesc}

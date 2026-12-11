@@ -10,7 +10,6 @@ function AddDiscountModal({ onClose, onDiscountAdded }) {
 
     const [formData, setFormData] = useState({
         name: "",
-        category: "",
         price: "",
         discount: "",
         image: null,
@@ -36,7 +35,6 @@ function AddDiscountModal({ onClose, onDiscountAdded }) {
             const data = new FormData();
 
             data.append("name", formData.name);
-            data.append("category", formData.category);
             data.append("price", formData.price);
             data.append("discount", formData.discount);
             data.append("description", formData.description);
@@ -105,12 +103,12 @@ function AddDiscountModal({ onClose, onDiscountAdded }) {
                 <form
                     onSubmit={handleSubmit}
                     onClick={(e) => e.stopPropagation()}
-                    className="flex flex-col gap-6 w-full max-w-lg bg-[#181818] border border-white/10 rounded-2xl p-6"
+                    className="flex flex-col gap-6 w-full max-w-lg bg-[#181818] border border-white/10 rounded-2xl p-6 overflow-x-hidden max-h-[calc(100vh-280px)] overflow-y-auto products-scroll "
                 >
             
                     <div className="flex items-center justify-between" >
                         <h2 className="text-white text-xl font-semibold">
-                            Yangi mahsulot qo‘shish
+                            Yangi Chegirma qo‘shish
                         </h2>
             
                         <button
@@ -142,36 +140,36 @@ function AddDiscountModal({ onClose, onDiscountAdded }) {
             
                     </div>
             
-                    {/* catigory va narx */}
-                    <div className="flex items-center gap-4" >
-                        {/* caticoris */}
-                        <div className="flex flex-col gap-2 ">
+                 
+                    {/* caticoris */}
+                    {/* <div className="flex flex-col gap-2 ">
             
-                            <label className="text-sm text-gray-300">
-                                M kategori
-                            </label>
+                        <label className="text-sm text-gray-300">
+                            M kategori
+                        </label>
             
-                            <select
-                                name="category"
-                                required
-                                value={formData.category}
-                                onChange={(e) =>
-                                    setFormData({ ...formData, category: e.target.value })
-                                }
-                                className="w-full bg-[#202020] border border-white/10 rounded-xl px-4 py-3 text-white outline-none focus:border-[#FFB800] transition"
-                            >
-                                <option value="">Kategoriyani tanlang</option>
-                                <option value="burger">Burger</option>
-                                <option value="lavash">Lavash</option>
-                                <option value="hot-dog">Hot-Dog</option>
-                                <option value="pizza">Pizza</option>
-                                <option value="ichimliklar">Ichimliklar</option>
-                                <option value="boshqa-taomlar">Boshqa taomlar</option>
-                            </select>
+                        <select
+                            name="category"
+                            required
+                            value={formData.category}
+                            onChange={(e) =>
+                                setFormData({ ...formData, category: e.target.value })
+                            }
+                            className="w-full bg-[#202020] border border-white/10 rounded-xl px-4 py-3 text-white outline-none focus:border-[#FFB800] transition"
+                        >
+                            <option value="">Kategoriyani tanlang</option>
+                            <option value="burger">Burger</option>
+                            <option value="lavash">Lavash</option>
+                            <option value="hot-dog">Hot-Dog</option>
+                            <option value="pizza">Pizza</option>
+                            <option value="ichimliklar">Ichimliklar</option>
+                            <option value="boshqa-taomlar">Boshqa taomlar</option>
+                        </select>
             
-                        </div>
-            
-                        {/* Asl narx */}
+                    </div> */}
+
+                    <div className=" flex items-center justify-between">
+                         {/* Asl narx */}
                         <div className="flex flex-col gap-2">
                             <label className="text-sm text-gray-300">
                                 Asl narxi (so'm)
@@ -212,6 +210,7 @@ function AddDiscountModal({ onClose, onDiscountAdded }) {
                             />
                         </div>
                     </div>
+                    
                     <div className="bg-[#202020] rounded-xl p-4">
                         <p className="text-gray-400 text-sm">
                             Chegirmadagi narx

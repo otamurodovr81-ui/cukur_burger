@@ -47,7 +47,7 @@ function Menu() {
 
     const interval = setInterval(() => {
       getProducts();
-    }, 2000);
+    }, 9000);
 
     return () => clearInterval(interval);
   }, []);

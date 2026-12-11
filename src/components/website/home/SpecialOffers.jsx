@@ -140,10 +140,9 @@ function SpecialOffers() {
                                     </p>
 
                                     <p className="text-[#FFB800] text-3xl font-extrabold mt-1">
-                                        <p className="text-[#FFB800] text-3xl font-extrabold mt-1">
-                                            {Number(offer.discountPrice).toLocaleString("uz-UZ")} so'm
-                                        </p>
+                                        {Number(offer.discountPrice).toLocaleString("uz-UZ")} so'm
                                     </p>
+                                    
 
                                 </div>
 
@@ -162,7 +161,7 @@ function SpecialOffers() {
 
                                 {offers.map((item, index) => (
                                     <button
-                                        key={item.id}
+                                        key={item._id}
                                         onClick={() => setActiveIndex(index)}
                                         aria-label={`${item.name} aksiyasi`}
                                         className={`h-2 rounded-full transition-all duration-300 ${activeIndex === index

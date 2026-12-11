@@ -15,7 +15,7 @@ function ProductCard({ product }) {
             </div>
 
             {/* Mahsulot ma'lumotlari */}
-            <div className="p-5 flex flex-col flex-1">
+            <div className="px-2 py-2 md:p-5 flex flex-col flex-1">
 
                 <h3 className="text-white text-xl font-bold line-clamp-1">
                     {product.name}
