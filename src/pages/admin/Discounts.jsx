@@ -114,7 +114,7 @@ function Discounts() {
 
                 <button
                     onClick={() => setIsModalOpen(true)}
-                    className="flex items-center justify-center gap-2 w-full md:w-auto bg-[#FFB800] text-black px-4 py-3 rounded-xl font-semibold hover:bg-[#e5a600] hover:text-white transition cursor-pointer font-bold"
+                    className="flex items-center justify-center gap-2 w-full md:w-auto bg-[#FFB800] text-black px-4 py-3 rounded-xl font-semibold hover:bg-[#FFB800]/50 transition cursor-pointer font-bold"
                 >
                     <Plus size={20} />
                     Yangi chegirma qo'shish

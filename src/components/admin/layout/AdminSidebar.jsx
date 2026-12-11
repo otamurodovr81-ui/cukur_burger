@@ -4,6 +4,7 @@ import {
   Percent,
   Store,
   X,
+  Star,
 } from "lucide-react";
 
 function AdminSidebar({sidebarOpen, setSidebarOpen }) {
@@ -59,8 +60,9 @@ function AdminSidebar({sidebarOpen, setSidebarOpen }) {
                     <span>Chegirmalar</span>
                 </NavLink>
 
+
                 <NavLink
-                    to="/admin/restaurant"
+                    to="/admin/popular-foods"
                     onClick={() => setSidebarOpen(false)}
                     className={({ isActive }) =>
                         `flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${isActive
@@ -69,9 +71,10 @@ function AdminSidebar({sidebarOpen, setSidebarOpen }) {
                         }`
                     }
                 >
-                    <Store size={20} />
-                    <span>Restoran ma'lumotlari</span>
+                    <Star size={20} />
+                    <span>Mashhur taomlar</span>
                 </NavLink>
+                
             </nav>
         </aside>
     );

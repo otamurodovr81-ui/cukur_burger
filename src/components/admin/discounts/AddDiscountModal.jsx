@@ -140,35 +140,8 @@ function AddDiscountModal({ onClose, onDiscountAdded }) {
             
                     </div>
             
-                 
-                    {/* caticoris */}
-                    {/* <div className="flex flex-col gap-2 ">
-            
-                        <label className="text-sm text-gray-300">
-                            M kategori
-                        </label>
-            
-                        <select
-                            name="category"
-                            required
-                            value={formData.category}
-                            onChange={(e) =>
-                                setFormData({ ...formData, category: e.target.value })
-                            }
-                            className="w-full bg-[#202020] border border-white/10 rounded-xl px-4 py-3 text-white outline-none focus:border-[#FFB800] transition"
-                        >
-                            <option value="">Kategoriyani tanlang</option>
-                            <option value="burger">Burger</option>
-                            <option value="lavash">Lavash</option>
-                            <option value="hot-dog">Hot-Dog</option>
-                            <option value="pizza">Pizza</option>
-                            <option value="ichimliklar">Ichimliklar</option>
-                            <option value="boshqa-taomlar">Boshqa taomlar</option>
-                        </select>
-            
-                    </div> */}
 
-                    <div className=" flex items-center justify-between">
+                    <div className=" flex items-center justify-between ">
                          {/* Asl narx */}
                         <div className="flex flex-col gap-2">
                             <label className="text-sm text-gray-300">
@@ -278,7 +251,7 @@ function AddDiscountModal({ onClose, onDiscountAdded }) {
                         <button
                             type="submit"
                             disabled={isLoading}
-                            className="flex-1 bg-[#FFB800] text-black font-semibold py-3 rounded-xl transition cursor-pointer disabled:opacity-50"
+                            className="flex-1 bg-[#FFB800] text-black font-semibold py-3 rounded-xl transition cursor-pointer hover:bg-[#FFB800]/50 disabled:opacity-50"
                         >
                             {isLoading ? "Saqlanmoqda..." : "Saqlash"}
                         </button>

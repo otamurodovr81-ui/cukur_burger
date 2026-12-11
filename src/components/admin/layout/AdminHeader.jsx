@@ -50,7 +50,7 @@ function AdminHeader({ setSidebarOpen }) {
 
       <button
         onClick={() => handleLogout()}
-        className=" flex gap-2 items-center px-4 py-2 rounded-lg bg-[#FFB800] text-black hover:text-white transition  font-medium cursor-pointer">
+        className=" flex gap-2 items-center px-4 py-2 rounded-lg bg-[#FFB800] text-black hover:bg-[#FFB800]/50 transition  font-medium cursor-pointer">
         <LogOut size={18} />
         Chiqish
       </button>

@@ -196,7 +196,7 @@ function EditProductModal({ product, onClose, onProductUpdated }) {
                     <button
                         disabled={isLoading}
                         type="submit"
-                        className={`flex-1  text-black font-semibold py-3 rounded-xl  transition  cursor-pointer ${isLoading ? "bg-[#FFB800]/20" : "bg-[#FFB800]"}`}
+                        className={`flex-1  text-black font-semibold py-3 rounded-xl  transition  cursor-pointer hover:bg-[#FFB800]/50 ${isLoading ? "bg-[#FFB800]/20" : "bg-[#FFB800]"}`}
                     >
                         {isLoading ? (
                                 <>

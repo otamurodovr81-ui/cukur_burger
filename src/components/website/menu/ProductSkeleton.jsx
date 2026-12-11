@@ -6,7 +6,7 @@ function ProductSkeleton() {
             <div className="h-56 sm:h-60 w-full bg-[#303030]"></div>
 
             {/* Mahsulot ma'lumotlari */}
-            <div className="p-5 flex flex-col flex-1 gap-4">
+            <div className="px-2 py-2 md:p-5 flex flex-col flex-1 gap-4">
 
                 {/* Mahsulot nomi */}
                 <div className="w-3/4 h-5 bg-[#303030] rounded-lg"></div>
