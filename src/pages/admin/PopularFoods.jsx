@@ -75,18 +75,26 @@ function PopularFoods() {
                 toast: true,
                 position: "top",
                 icon: "success",
-                title: "Taom o'chirildi!",
+                title: "Taom o'chirild",
                 showConfirmButton: false,
-                timer: 3000,
-                background: "#FFB800",
-                color: "#000",
+                timer: 3500,
+                timerProgressBar: true,
+                                   
+                background: "#FFB800", // fon rangi
+                color: "#000",         // matn rangi
+                iconColor: "#000",     // ikonka rangi
             });
 
         } catch (error) {
             Swal.fire({
+                toast: true,
+                position: "top",
                 icon: "error",
                 title: "Xatolik",
                 text: error.message,
+                showConfirmButton: false,
+                timer: 3500,
+                timerProgressBar: true,
                 background: "#181818",
                 color: "#fff",
             });
@@ -181,7 +189,7 @@ function PopularFoods() {
 
                             <button
                                 onClick={() => handleDelete(item._id)}
-                                className="absolute bottom-5 right-4 text-red-500 hover:text-red-400 p-2"
+                                className="absolute bottom-5 right-4 text-red-500 hover:text-red-400 p-2 cursor-pointer"
                                 title="O'chirish"
                             >
                                 <Trash2 size={20} />

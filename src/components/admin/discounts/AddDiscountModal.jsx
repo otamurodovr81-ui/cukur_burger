@@ -65,18 +65,18 @@ function AddDiscountModal({ onClose, onDiscountAdded }) {
                 toast: true,
                 position: "top",
                 icon: "success",
-                title: "Chegirma qo'shildi",
+                title: "Maxsulot qo'shildi",
                 showConfirmButton: false,
                 timer: 3500,
                 timerProgressBar: true,
-
+                        
                 background: "#FFB800", // fon rangi
                 color: "#000",         // matn rangi
                 iconColor: "#000",     // ikonka rangi
             });
             
         } catch (error) {
-            
+      
             Swal.fire({
                 toast: true,
                 position: "top",
@@ -89,6 +89,7 @@ function AddDiscountModal({ onClose, onDiscountAdded }) {
                 background: "#181818",
                 color: "#fff",
             });
+
         } finally {
             setIsLoading(false);
         }
