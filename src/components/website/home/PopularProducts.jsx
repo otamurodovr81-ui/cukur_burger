@@ -58,7 +58,7 @@ function PopularProducts() {
 
                     <Link
                         to="/menu"
-                        className="flex items-center justify-center gap-2 text-black px-4 py-3 bg-[#FFB800] rounded-2xl font-extrabold hover:bg-[#e5a600] transition"
+                        className="flex items-center justify-center gap-2 text-black px-4 py-3 bg-[#FFB800] rounded-2xl font-bold hover:bg-[#e5a600] transition"
                     >
                         {t.allDishesBtn}
                         <ArrowRight size={20} />

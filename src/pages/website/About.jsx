@@ -1,5 +1,18 @@
+
+import AboutCTA from "../../components/website/about/AboutCTA";
+import AboutFeatures from "../../components/website/about/AboutFeatures";
+import AboutHero from "../../components/website/about/AboutHero";
+import AboutStory from "../../components/website/about/AboutStory";
+
 function About() {
-  return <h1>Home Page</h1>;
+  return (
+    <main className="bg-[#080808] text-white min-h-screen">
+      <AboutHero />
+      <AboutStory />
+      <AboutFeatures />
+      <AboutCTA/>
+    </main>
+  );
 }
 
 export default About;

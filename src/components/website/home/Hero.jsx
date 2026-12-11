@@ -36,7 +36,7 @@ function Hero() {
 
                         <Link
                             to="/menu"
-                            className="group flex items-center gap-2 px-4 py-3 bg-[#FFB800] text-black font-extrabold rounded-xl hover:bg-yellow-400 hover:scale-105 transition-all duration-300"
+                            className="group flex items-center gap-2 px-4 py-3 bg-[#FFB800] text-black font-bold rounded-xl hover:bg-yellow-400 hover:scale-105 transition-all duration-300"
                         >
                             {t.heroMenuBtn}
                             <ArrowRight
@@ -47,7 +47,7 @@ function Hero() {
 
                         <Link
                             to="/about"
-                            className="px-4 py-3 bg-[#202020] border border-white/20 rounded-xl font-extrabold hover:bg-white/10 hover:scale-105 transition-all duration-300"
+                            className="px-4 py-3 bg-[#202020] border border-white/20 rounded-xl font-bold hover:bg-white/10 hover:scale-105 transition-all duration-300"
                         >
                            {t.heroAboutBtn}
                         </Link>

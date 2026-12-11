@@ -97,6 +97,47 @@ const en = {
     contactHoursTitle: "Working hours",
     contactHoursDesc: "Open every day",
     contactMapTitle: "Chukur Burger location",
+
+    // About
+    heroBadge: "About Us",
+    heroTitle: "Chukur Burger —",
+    heroTitleAccent: "your destination for great taste!",
+    heroDescription:
+      "We offer you high-quality and delicious fast food. Chukur Burger is more than just food — it's about good vibes and enjoyment!",
+    menuButton: "Explore the Menu",
+
+    storyLabel: "Our Story",
+    storyTitle: "A unique taste",
+    storyTitleAccent: "in every bite!",
+    storyDescription:
+      "Chukur Burger is here to bring you delicious food and a pleasant experience. Our goal is to offer every customer quality products and great taste.",
+    storyDescription2:
+      "We pay special attention to every dish on our menu. Come and experience the taste of Chukur Burger!",
+
+    feature1: "Quality and fresh ingredients",
+    feature2: "Delicious and satisfying meals",
+    feature3: "Care for every customer",
+
+    featuresLabel: "Our Advantages",
+    featuresTitle: "Why choose",
+    featuresTitleAccent: "Chukur Burger?",
+    featuresDescription:
+      "Delicious food, quality, and customer satisfaction matter to us.",
+
+    card1Title: "Quality Ingredients",
+    card1Description:
+      "We focus on using quality and fresh ingredients in our meals.",
+    card2Title: "Unique Taste",
+    card2Description:
+      "Our variety of menu options brings you a delicious experience.",
+    card3Title: "Customer Care",
+    card3Description:
+      "We value every customer and strive to provide great service.",
+
+    ctaTitle: "Ready to discover delicious flavors?",
+    ctaDescription:
+      "Explore the Chukur Burger menu and choose your favorite meal!",
+    ctaButton: "View Menu",
 };
 
 export default en;

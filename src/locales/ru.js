@@ -97,6 +97,47 @@ const ru = {
     contactHoursTitle: "Время работы",
     contactHoursDesc: "Работаем каждый день",
     contactMapTitle: "Расположение Chukur Burger",
+
+    // About
+     heroBadge: "О нас",
+    heroTitle: "Chukur Burger —",
+    heroTitleAccent: "место вкусных открытий!",
+    heroDescription:
+      "Мы предлагаем вам качественные и вкусные блюда быстрого питания. Chukur Burger — это не просто еда, это хорошее настроение и удовольствие!",
+    menuButton: "Ознакомиться с меню",
+
+    storyLabel: "Наша история",
+    storyTitle: "В каждом кусочке",
+    storyTitleAccent: "особенный вкус!",
+    storyDescription:
+      "Chukur Burger дарит вам вкусные блюда и приятное настроение. Наша цель — предлагать каждому клиенту качественные продукты и отличный вкус.",
+    storyDescription2:
+      "Мы уделяем особое внимание каждому блюду в нашем меню. Приглашаем вас попробовать вкус Chukur Burger!",
+
+    feature1: "Качественные и свежие ингредиенты",
+    feature2: "Вкусные и сытные блюда",
+    feature3: "Внимание к каждому клиенту",
+
+    featuresLabel: "Наши преимущества",
+    featuresTitle: "Почему именно",
+    featuresTitleAccent: "Chukur Burger?",
+    featuresDescription:
+      "Для нас важны вкусная еда, качество и довольные клиенты.",
+
+    card1Title: "Качественные ингредиенты",
+    card1Description:
+      "Мы уделяем внимание использованию качественных и свежих ингредиентов.",
+    card2Title: "Особенный вкус",
+    card2Description:
+      "Разнообразие блюд нашего меню подарит вам приятные вкусовые впечатления.",
+    card3Title: "Забота о клиентах",
+    card3Description:
+      "Мы ценим каждого клиента и стремимся обеспечить хороший сервис.",
+
+    ctaTitle: "Готовы открыть для себя новые вкусы?",
+    ctaDescription:
+      "Познакомьтесь с меню Chukur Burger и выберите блюдо по душе!",
+    ctaButton: "Посмотреть меню",
 };
 
 export default ru;

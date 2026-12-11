@@ -97,6 +97,47 @@ const uz = {
     contactHoursTitle: "Ish vaqti",
     contactHoursDesc: "Har kuni xizmatdamiz",
     contactMapTitle: "Chukur Burger joylashuvi",
+
+    // About
+    heroBadge: "Biz haqimizda",
+    heroTitle: "Chukur Burger —",
+    heroTitleAccent: "mazali ta’m manzili!",
+    heroDescription:
+      "Biz sizga eng sifatli va eng mazali fast food taomlarini taqdim etamiz. Chukur Burger — bu faqat taom emas, bu yaxshi kayfiyat va zavqdir!",
+    menuButton: "Menyu bilan tanishish",
+
+    storyLabel: "Bizning hikoyamiz",
+    storyTitle: "Har bir luqmada",
+    storyTitleAccent: "o‘zgacha ta’m!",
+    storyDescription:
+      "Chukur Burger sizga mazali taomlar va yoqimli kayfiyat ulashish uchun xizmat qiladi. Bizning maqsadimiz — har bir mijozimizga sifatli mahsulot va ajoyib ta’mni taqdim etish.",
+    storyDescription2:
+      "Menyudagi har bir taomga alohida e’tibor beramiz. Sizni Chukur Burger ta’mini his qilishga taklif etamiz!",
+
+    feature1: "Sifatli va yangi masalliqlar",
+    feature2: "Mazali va to‘yimli taomlar",
+    feature3: "Har bir mijozga e’tibor",
+
+    featuresLabel: "Bizning afzalliklarimiz",
+    featuresTitle: "Nega aynan",
+    featuresTitleAccent: "Chukur Burger?",
+    featuresDescription:
+      "Biz uchun mazali taom, sifat va mijozlar mamnunligi muhim.",
+
+    card1Title: "Sifatli masalliqlar",
+    card1Description:
+      "Taomlarimizda sifatli va yangi masalliqlardan foydalanishga e’tibor beramiz.",
+    card2Title: "O‘zgacha ta’m",
+    card2Description:
+      "Menyumizdagi turli xil taomlar orqali sizga mazali taassurot ulashamiz.",
+    card3Title: "Mijozlar e’tibori",
+    card3Description:
+      "Har bir mijozimizga yaxshi xizmat ko‘rsatishni qadrlaymiz.",
+
+    ctaTitle: "Mazali ta’mlarni kashf etishga tayyormisiz?",
+    ctaDescription:
+      "Chukur Burger menyusi bilan tanishing va o‘zingizga yoqqan taomni tanlang!",
+    ctaButton: "Menyuni ko‘rish",
 };
 
 export default uz;
