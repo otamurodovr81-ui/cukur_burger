@@ -61,8 +61,8 @@ function Header() {
                         className="flex gap-2 items-center px-4 py-2 bg-[#FFB800] rounded-xl text-black"
                     >
                         <Truck size={20} />
-                        <span className=" hidden md:flex font-extrabold ">
-                            Buyurtma
+                        <span className=" hidden md:flex font-bold ">
+                            {t.contact2}
                         </span>
                     </Link>
 

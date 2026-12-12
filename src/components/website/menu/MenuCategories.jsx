@@ -47,7 +47,7 @@ function MenuCategories({
                                     : "bg-[#202020] text-gray-400 hover:text-white hover:bg-[#303030]"
                             }`}
                         >
-                            {category.name}
+                           {t[category.name]}
                         </button>
                     ))}
 

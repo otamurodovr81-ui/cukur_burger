@@ -6,7 +6,7 @@ import AboutStory from "../../components/website/about/AboutStory";
 
 function About() {
   return (
-    <main className="bg-[#080808] text-white min-h-screen">
+    <main className="bg-[#111111]/50 text-white min-h-screen">
       <AboutHero />
       <AboutStory />
       <AboutFeatures />

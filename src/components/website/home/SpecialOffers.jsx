@@ -89,7 +89,7 @@ function SpecialOffers() {
                 {isLoading ? (
                     <div className="bg-[#1A1A1A] border border-white/10 rounded-2xl min-h-[350px] flex items-center justify-center">
                         <h2 className="text-gray-400 text-lg">
-                            Chegirmalar yuklanmoqda...
+                           {t.loadingDiscounts}
                         </h2>
                     </div>
                 ) : offers.length > 0 ? (
